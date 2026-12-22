@@ -405,7 +405,7 @@ const L=["Türkçe","Deutsch","Français"];
 // Texte: [Türkisch, Deutsch, Französisch]
 const T={
 tag:["Üç dilde gizli bir kelime. Ama herkesinki aynı mı?","Ein geheimes Wort in drei Sprachen. Aber hat jeder dasselbe?","Un mot secret en trois langues. Mais tout le monde a-t-il le même ?"],
-play:["Oyna","Spielen","Jouer"],rules:["Kurallar","Regeln","Règles"],wstart:["Oda aç","Raum starten","Ouvrir un salon"],st0:["Bağlanıyor…","Verbinde…","Connexion…"],st1:["Moderatör henüz odayı açmadı. Adını ve selfieni şimdiden ekleyebilirsin.","Der Moderator hat den Raum noch nicht geöffnet. Name und Selfie kannst du schon eintragen.","Le modérateur n'a pas encore ouvert le salon. Tu peux déjà mettre ton nom et ton selfie."],st2:["Bağlantı kurulamıyor. WLAN ile mobil veri arasında geçiş yapmayı dene.","Keine Verbindung. Wechsle mal zwischen WLAN und mobilen Daten.","Pas de connexion. Essaie de passer du Wi-Fi aux données mobiles, ou l'inverse."],
+play:["Oyna","Spielen","Jouer"],rules:["Kurallar","Regeln","Règles"],wstart:["Oda aç","Raum starten","Ouvrir un salon"],way:["Yol","Weg","Voie"],st0:["Bağlanıyor…","Verbinde…","Connexion…"],st1:["Moderatör henüz odayı açmadı. Adını ve selfieni şimdiden ekleyebilirsin.","Der Moderator hat den Raum noch nicht geöffnet. Name und Selfie kannst du schon eintragen.","Le modérateur n'a pas encore ouvert le salon. Tu peux déjà mettre ton nom et ton selfie."],st2:["Bağlantı kurulamıyor. WLAN ile mobil veri arasında geçiş yapmayı dene.","Keine Verbindung. Wechsle mal zwischen WLAN und mobilen Daten.","Pas de connexion. Essaie de passer du Wi-Fi aux données mobiles, ou l'inverse."],
 queued:["Hazır! Moderatör odayı açınca otomatik gönderilir.","Fertig! Wird automatisch gesendet, sobald der Moderator da ist.","C'est prêt ! Envoi automatique dès que le modérateur est là."],
 modok:["Bu telefon artık moderatör.","Dieses Handy ist jetzt der Moderator.","Ce téléphone est maintenant le modérateur."],
 wend:["Odayı kapat","Raum beenden","Fermer le salon"],wendq:["Herkes için biter. Selfieler onların telefonlarından silinir.","Das Spiel endet für alle. Die Selfies verschwinden von ihren Handys.","La partie se termine pour tous. Les selfies disparaissent de leurs téléphones."],
@@ -770,7 +770,7 @@ const V={
 setup:()=>`${bar("home","home")}
 <h2 tabindex="-1">${t("who")}</h2>
 
-${S.online?`<div class="panel"><h3>${t("room")}</h3><ol>${t("inv").map(x=>`<li>${x}</li>`).join("")}</ol><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t("wam")+" "+link())}">${t("wa")}</a><button data-a="copy">${t("copy")}</button><p class="soft" style="font-size:14px">${t("priv")}</p></div>${S.names.length?"":`<p>${t("nobody")}</p>`}`:`<p class="soft">${t("seat")}${S.photos?" "+t("selfie"):""}</p>`}
+${S.online?`<div class="panel"><h3>${t("room")}</h3><ol>${t("inv").map(x=>`<li>${x}</li>`).join("")}</ol><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t("wam")+" "+link())}">${t("wa")}</a><button data-a="copy">${t("copy")}</button><p id="ways" class="soft" style="font-size:14px">${ways()}</p><p class="soft" style="font-size:14px">${t("priv")}</p></div>${S.names.length?"":`<p>${t("nobody")}</p>`}`:`<p class="soft">${t("seat")}${S.photos?" "+t("selfie"):""}</p>`}
 <div class="list">${S.names.map((n,i)=>`<div class="name">${S.photos&&!S.ids[i]?`<label class="cam ${F[i]?"":"miss"}">${mole(i,true)}<input type="file" accept="image/*" capture="user" id="f${i}" data-f="${i}" aria-label="Selfie: ${esc(nm(i))}"></label>`:mole(i)}<input id="n${i}" data-n="${i}" maxlength="18" autocomplete="off" aria-label="${t("player")} ${i+1}" placeholder="${t("player")} ${i+1}" value="${esc(n)}" ${S.ids[i]?`readonly class="${here(S.ids[i])?"on":""}"`:""}><button class="up" data-a="up" data-v="${i}" aria-label="↑ ${esc(nm(i))}" ${i?"":"disabled"}>↑</button><button class="x" data-a="rm" data-v="${i}" aria-label="${t("del")}: ${esc(nm(i))}" ${S.names.length<4&&!S.online?"disabled":""}>×</button></div>`).join("")}</div>
 <button data-a="add" ${S.names.length>19?"disabled":""}>${t(S.online?"addl":"add")}</button>
 <div class="chips"><button data-a="photos" aria-pressed="${S.photos}">${t("withp")}</button>${F.some(Boolean)?`<button data-a="delp">${t("delp")}</button>`:""}</div>
@@ -813,7 +813,7 @@ drum:()=>`<div class="drum" role="status"><i></i><i></i><p>${t("dr1")}</p>${mole
 // ----- Ansichten auf den Handys der Mitspieler
 cwait:()=>`${cbar()}<div class="big"><svg aria-hidden="true"><use href="#mole"/></svg><h2 tabindex="-1">Köstebek</h2><p>${t("over")}</p></div>${langRow()}`,
 cjoin:()=>{const inn=S.ids.includes(uid)&&!C.form;return `${cbar()}
-${!live?`<p class="panel" id="stat">${t(N.stat)}</p>`:""}${inn?`<div class="big"><h2 tabindex="-1">${t("inn")}</h2><p>${t("innd")}</p><button data-a="cedit">${t("edit")}</button></div>`
+${!live?`<div class="panel"><p id="stat">${t(N.stat)}</p><p class="soft" style="font-size:13px">Version ${VER}</p></div>`:""}${inn?`<div class="big"><h2 tabindex="-1">${t("inn")}</h2><p>${t("innd")}</p><button data-a="cedit">${t("edit")}</button></div>`
 :`<h2 tabindex="-1">${t("cj")}</h2><p class="soft">${t(S.photos?"cjd":"cjdn")}</p>${S.photos?`<label class="joinstar cam ${C.f?"":"miss"}"><svg viewBox="-3 -3 106 106" aria-hidden="true" style="--h:${C.f?"#1ba7a3":"#c93a28"}"><use href="#star" x="-3" y="-3" width="106" height="106"/>${C.f?`<image href="${C.f}" x="12" y="3" width="76" height="95" clip-path="url(#ac)"/>`:CAM}</svg><input type="file" accept="image/*" capture="user" data-f="me" aria-label="Selfie"></label>`:""}
 <input id="cn" maxlength="18" autocomplete="off" aria-label="${t("yname")}" placeholder="${t("yname")}" value="${esc(C.n)}"><p class="err" role="alert">${err}</p><button class="go" data-a="csend" ${C.busy?"disabled":""}>${t(C.busy?"sending":"cj")}</button>${C.busy&&!N.up?`<p style="text-align:center">${t("queued")}</p>`:""}`}
 ${S.names.length?`<h3>${t("all")} (${S.names.length})</h3><div class="list">${S.names.map((n,i)=>`<div class="row ${S.ids[i]&&S.ids[i]==uid?"me":""}">${mole(i)}<span>${esc(n)}</span></div>`).join("")}</div>`:""}${langRow()}`},
@@ -905,7 +905,7 @@ function drumroll(done){
 // ===== Gemeinsamer Raum. Nur der Besitzer schreibt in den Speicher.
 // live/state: oeffentlicher Spielstand ohne geheime Rollen. hand/<id>: Wort eines Spielers, nur fuer ihn lesbar.
 // faces/<hash>: Selfies. Anmeldungen kommen ueber die Anwesenheit im Raum (room.presence).
-const link=()=>location.origin+location.pathname;
+const link=()=>location.origin+location.pathname+"?v="+VER;
 const JPG=/^data:image\/jpeg;base64,[\w+/=]+$/,PART=3000;
 let db=null,user=null,room=null,uid=null,live=null,hand=null,busy=false,dirty=false,lastPub="",sentG="",fails=0;
 const FACES=new Set(),FC=new Map(),BUF=new Map();
@@ -1063,9 +1063,14 @@ function relay(put){
     L.data&&L.data(JSON.parse(dec8(await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(m.v)},key,un64(d)))))}).catch(()=>c.close())};
   return c;
 }
-const TOP="koestebek/"+ROOM;
+const TOP="koestebek/"+ROOM,VER="3";
+const ways=()=>{const a=owner?[N.pu,...BROKERS.map((_,k)=>!!(N.mqs[k]&&N.mqs[k].ok))]:[];return `Version ${VER}`+(owner?" · "+a.map((x,i)=>`${t("way")} ${i+1} ${x?"✓":"✗"}`).join(" · "):"")};
+// Neue Fassung auf dem Server? Dann einmal frisch laden, sonst treffen alte und neue Seiten aufeinander
+async function fresher(){try{const h=await fetch(location.pathname+"?c="+Date.now(),{method:"HEAD",cache:"no-store"}),n=Date.parse(h.headers.get("last-modified")||""),c=Date.parse(document.lastModified);
+  if(n>c+5000&&sessionStorage.getItem("kbu")!=String(n)&&["home","setup","cjoin","cwait"].includes(S.v)){sessionStorage.setItem("kbu",n);location.replace(location.pathname+"?v="+n+(FIRST||""))}}catch(e){}}
+const FIRST=location.hash;
 
-const N={token:"",mod:false,peer:null,conn:null,conns:new Map(),mqs:[],pres:{},hostPres:null,gen:0,up:false,seen:0,stat:"st0",timers:[],
+const N={token:"",mod:false,peer:null,conn:null,conns:new Map(),mqs:[],pres:{},hostPres:null,gen:0,up:false,pu:false,seen:0,stat:"st0",timers:[],
   down(){N.gen++;N.timers.forEach(clearTimeout);N.timers=[];clearInterval(N.beat);const p=N.peer;N.conns.forEach((u,c)=>{try{c.close()}catch(e){}});try{N.conn?.close()}catch(e){}N.peer=N.conn=null;N.conns.clear();const m=N.mqs;N.mqs=[];setTimeout(()=>m.forEach(x=>x&&x.close()),300);N.pres={};N.hostPres=null;N.up=false;MEM.clear();SUBS.clear();PCB.length=0;db=room=null;try{p?.destroy()}catch(e){}banner()},
   later(f,ms){const g=N.gen;N.timers.push(setTimeout(()=>g==N.gen&&f(),ms))},
   send(c,m){try{if(c&&c.open)c.send(m)}catch(e){}},
@@ -1080,8 +1085,8 @@ const ping=()=>PCB.forEach(f=>f());
 
 // --- Moderator
 function hostUp(){
-  N.down();const gen=N.gen,ok=()=>gen==N.gen;let peerUp=false;const redraw=()=>{if(S.v=="setup"&&!dlg.open)draw()};
-  const state=()=>{N.up=peerUp||N.mqs.some(m=>m&&m.ok);banner()};
+  N.down();const gen=N.gen,ok=()=>gen==N.gen;let peerUp=false;N.pu=false;const redraw=()=>{if(S.v=="setup"&&!dlg.open)draw()};
+  const state=()=>{N.pu=peerUp;N.up=peerUp||N.mqs.some(m=>m&&m.ok);banner();const e=$("#ways");if(e)e.textContent=ways()};
   db=makeDb();
   room={peers:()=>[{by:uid,presence:{}},...[...new Set(N.conns.values())].map(u=>({by:u,presence:N.pres[u]||{}}))],presence:async d=>{N.hostPres={...N.hostPres,...d};for(const c of N.conns.keys())N.send(c,{pr:N.hostPres})},emit:async()=>{},on:()=>{},onPeers:f=>PCB.push(f)};
   PCB.push(()=>syncPeers());
@@ -1155,6 +1160,7 @@ let lock=null;const awake=async()=>{if((client||S.online)&&!lock&&document.visib
 addEventListener("pointerdown",awake);document.addEventListener("visibilitychange",awake);
 addEventListener("hashchange",()=>{if(location.hash.startsWith("#mod-"))location.reload()});
 async function net(){
+  fresher();$("#home .wrap").insertAdjacentHTML("beforeend",`<p class="soft" style="font-size:13px;margin:0">Version ${VER}</p>`);
   N.token=store.get("t")||rand(16);store.set("t",N.token);uid=await idOf(N.token);
   const h=location.hash.match(/^#mod-([0-9a-f]+)$/);let key=store.get("m")||"";
   if(h&&await sha("mod|"+h[1])==MODH){key=h[1];store.set("m",key);history.replaceState(null,"",location.pathname);N.fresh=true}
